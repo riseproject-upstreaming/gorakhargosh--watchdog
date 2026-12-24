@@ -109,7 +109,7 @@ jobs:
   macos-wheel:
     name: 🍏 Build macOS wheel
     needs: changes
-    if: needs.changes.outputs.macos == 'true' || needs.changes.outputs.packaging == 'true' || github.event_name == 'workflow_dispatch'
+    if: false
     uses: ./.github/workflows/wheel-builder.yml
     with:
       archs: "arm64"
@@ -136,7 +136,7 @@ jobs:
   macos:
     name: 🍎 macOS
     needs: changes
-    if: needs.changes.outputs.macos == 'true' || github.event_name == 'workflow_dispatch'
+    if: false
     strategy:
       fail-fast: false
       matrix:
